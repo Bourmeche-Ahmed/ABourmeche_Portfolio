@@ -7,16 +7,15 @@
 export type Theme = "light" | "dark";
 
 export const PALETTE = {
-  ink: "#0B1A21",
-  deepTeal: "#0F766E",
-  mint: "#2DD4BF",
-  amber: "#F5A524",
-  mist: "#F3F7F7",
+  ink: "#0A0F1A",
+  deepTeal: "#2563EB",
+  mint: "#3B82F6",
+  amber: "#F59E0B",
+  mist: "#F4F6FA",
 };
 
 export function getSystemTheme(): Theme {
-  if (typeof window === "undefined") return "dark";
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return "dark";
 }
 
 export function getStoredTheme(): Theme | null {

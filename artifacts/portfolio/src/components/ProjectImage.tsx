@@ -15,6 +15,7 @@ import type { ProjectCategory } from "@/data/projects";
 
 const categoryIconMap: Record<ProjectCategory, LucideIcon> = {
   "Hardware / PCB Design": Cpu,
+  "Industrial IoT": Activity,
   "Robotics / AI": Bot,
   "Embedded Systems / Robotics": Cpu,
   "Control Systems / Simulation": SlidersHorizontal,

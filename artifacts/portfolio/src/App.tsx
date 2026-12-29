@@ -1,22 +1,22 @@
 import { NavBar } from "@/components/NavBar";
 import { HeroSection } from "@/components/HeroSection";
-import { AboutSection } from "@/components/AboutSection";
-import { ProjectsSection } from "@/components/ProjectsSection";
 import { SkillsSection } from "@/components/SkillsSection";
+import { ProjectsSection } from "@/components/ProjectsSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
+import { AboutSection } from "@/components/AboutSection";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 
 function App() {
   return (
-    <div className="min-h-screen bg-background text-foreground antialiased">
+    <div className="min-h-screen bg-bg text-text antialiased">
       <NavBar />
       <main>
         <HeroSection />
-        <AboutSection />
-        <ProjectsSection />
         <SkillsSection />
+        <ProjectsSection />
         <ExperienceSection />
+        <AboutSection />
         <ContactSection />
       </main>
       <Footer />

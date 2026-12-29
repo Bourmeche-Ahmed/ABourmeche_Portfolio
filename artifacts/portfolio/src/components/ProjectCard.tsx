@@ -10,6 +10,10 @@ export const categoryStyles: Record<string, { badge: string; accent: string }> =
     badge: "bg-accent-soft text-accent border-border",
     accent: "bg-accent",
   },
+  "Industrial IoT": {
+    badge: "bg-accent-soft text-accent border-border",
+    accent: "bg-accent",
+  },
   "Robotics / AI": {
     badge: "bg-accent-soft text-accent border-border",
     accent: "bg-accent",

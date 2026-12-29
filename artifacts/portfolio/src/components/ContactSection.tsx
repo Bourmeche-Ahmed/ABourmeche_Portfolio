@@ -1,5 +1,15 @@
 import { useState, useEffect } from "react";
-import { Send, Github, Linkedin, Mail, CheckCircle, AlertCircle, Download, Copy, Check, ExternalLink } from "lucide-react";
+import {
+  Send,
+  Github,
+  Linkedin,
+  Mail,
+  CheckCircle,
+  AlertCircle,
+  Download,
+  Copy,
+  Check,
+} from "lucide-react";
 import emailjs from "emailjs-com";
 import { SectionHeader } from "./SectionHeader";
 import { ASSET_PATHS, triggerResumeDownload } from "@/lib/paths";
@@ -7,9 +17,12 @@ import { copyToClipboard } from "@/lib/utils";
 
 const TARGET_EMAIL = "ahmed.bourmeche@insat.ucar.tn";
 
-const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "CttQF4TAsxgsNuuOg";
-const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_l6rmlzb";
-const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_2364qte";
+const EMAILJS_PUBLIC_KEY =
+  import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "CttQF4TAsxgsNuuOg";
+const EMAILJS_SERVICE_ID =
+  import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_l6rmlzb";
+const EMAILJS_TEMPLATE_ID =
+  import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_2364qte";
 
 export function ContactSection() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -35,12 +48,11 @@ export function ContactSection() {
     setError(null);
     setLoading(true);
 
-    const emailSubject = encodeURIComponent(`Portfolio Inquiry from ${form.name}`);
+    const emailSubject = encodeURIComponent(`PFE / Portfolio Inquiry from ${form.name}`);
     const emailBody = encodeURIComponent(
       `From: ${form.name}\nEmail: ${form.email}\n\nMessage:\n${form.message}`
     );
 
-    // If EmailJS credentials exist, transmit via EmailJS service
     if (EMAILJS_PUBLIC_KEY && EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID) {
       try {
         await emailjs.send(
@@ -64,17 +76,15 @@ export function ContactSection() {
         setForm({ name: "", email: "", message: "" });
         setTimeout(() => setSubmitted(false), 5000);
       } catch (err: any) {
-        console.error("EmailJS Error:", err);
         const errDetail = err?.text || err?.message || "";
         setError(
-          `Email service notification: ${errDetail ? `"${errDetail}"` : "Service unreachable"}. Opening direct email to ${TARGET_EMAIL}...`
+          `Email service unavailable${errDetail ? ` (${errDetail})` : ""}. Opening your email client for ${TARGET_EMAIL}...`
         );
         window.location.href = `mailto:${TARGET_EMAIL}?subject=${emailSubject}&body=${emailBody}`;
       } finally {
         setLoading(false);
       }
     } else {
-      // Direct mailto transmission fallback
       window.location.href = `mailto:${TARGET_EMAIL}?subject=${emailSubject}&body=${emailBody}`;
       setSubmitted(true);
       setForm({ name: "", email: "", message: "" });
@@ -88,59 +98,60 @@ export function ContactSection() {
       icon: Mail,
       label: TARGET_EMAIL,
       href: `mailto:${TARGET_EMAIL}`,
-      title: "Direct Academic & Professional Email",
+      title: "Email",
     },
     {
       icon: Linkedin,
       label: "linkedin.com/in/ahmed-bourmeche",
-      href: "https://linkedin.com/in/ahmed-bourmeche",
-      title: "LinkedIn Profile",
+      href: "https://www.linkedin.com/in/ahmed-bourmeche/",
+      title: "LinkedIn",
     },
     {
       icon: Github,
       label: "github.com/Bourmeche-Ahmed",
       href: "https://github.com/Bourmeche-Ahmed",
-      title: "GitHub Repositories",
+      title: "GitHub",
     },
   ];
 
   return (
-    <section id="contact" className="py-16">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+    <section id="contact" className="py-16 sm:py-20 bg-bg-alt">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <SectionHeader
-          title="Contact & Internship Inquiry"
-          subtitle="Seeking a Final-Year Engineering Internship (PFE) starting February 2027 · Open to relocation and international opportunities."
+          eyebrow="Contact"
+          title="Let's Discuss Your Next Embedded Project"
+          subtitle="Available for a 6-month final-year engineering internship (PFE) in Europe starting February 2027."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Direct Inquiries & Channels */}
-          <div className="md:col-span-5 space-y-6">
-            <div className="border border-rule bg-panel-raised p-6 rounded-[2px] space-y-4 shadow-sm">
-              <h3 className="font-heading font-bold text-lg text-ink">
-                Internship & Engineering Inquiries
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Column */}
+          <div className="lg:col-span-5 space-y-5">
+            <div className="rounded-lg border border-border bg-surface p-6 shadow-card space-y-4">
+              <h3 className="font-heading font-semibold text-lg text-text">
+                Recruiting or R&amp;D Collaboration
               </h3>
-              <p className="font-sans text-sm text-ink-soft leading-relaxed">
-                Currently open to discussing final-year engineering projects (PFE) in industrial IoT, embedded firmware development, PLC & automation systems, or hardware-in-the-loop control.
+              <p className="text-sm text-text-muted leading-relaxed">
+                Reach out directly for PFE internship opportunities in embedded systems, firmware development, electronics / PCB design, robotics, or industrial IoT.
               </p>
-              
-              <div className="pt-2 flex flex-col gap-2">
+
+              <div className="pt-1 flex flex-col gap-2.5">
                 <a
                   href={ASSET_PATHS.cv()}
                   download="Ahmed_Bourmeche_RESUME.pdf"
                   onClick={triggerResumeDownload}
-                  className="btn-primary w-full text-center inline-flex items-center justify-center gap-2 cursor-pointer"
+                  className="btn-primary w-full"
                 >
-                  <Download className="w-4 h-4 text-signal" />
-                  <span>Download Resume (PDF)</span>
+                  <Download className="w-4 h-4" />
+                  <span>Download My CV (PDF)</span>
                 </a>
 
                 <button
                   onClick={handleCopyEmail}
-                  className="btn-secondary w-full text-xs inline-flex items-center justify-center gap-1.5"
+                  className="btn-secondary w-full text-xs"
                 >
                   {copiedEmail ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-signal" />
+                      <Check className="w-3.5 h-3.5 text-accent" />
                       <span>Copied: {TARGET_EMAIL}</span>
                     </>
                   ) : (
@@ -153,69 +164,66 @@ export function ContactSection() {
               </div>
             </div>
 
-            {/* Direct Communication Channels */}
-            <div className="border border-rule bg-panel-raised p-6 rounded-[2px] space-y-3.5 shadow-sm">
-              <h3 className="font-heading font-bold text-base text-ink mb-3">
-                Direct Communication Channels
+            <div className="rounded-lg border border-border bg-surface p-6 shadow-card space-y-3.5">
+              <h3 className="font-heading font-semibold text-base text-text">
+                Direct Channels
               </h3>
-              <div className="space-y-3.5">
+              <div className="space-y-3">
                 {socials.map((s) => (
-                  <div key={s.title} className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-[2px] bg-panel-sunk border border-rule flex items-center justify-center text-ink shrink-0">
-                      <s.icon className="w-4 h-4 text-signal" />
+                  <a
+                    key={s.title}
+                    href={s.href}
+                    target={s.href.startsWith("http") ? "_blank" : undefined}
+                    rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className="flex items-center gap-3 p-2 -mx-2 rounded-md hover:bg-bg-alt transition-colors group"
+                  >
+                    <div className="w-9 h-9 rounded-md bg-accent-soft border border-accent/20 flex items-center justify-center text-accent shrink-0">
+                      <s.icon className="w-4 h-4" />
                     </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[10px] font-mono text-ink-soft leading-tight">{s.title}</p>
-                      <a
-                        href={s.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="panel-link font-sans text-xs sm:text-sm text-ink font-medium truncate block"
-                      >
+                    <div className="min-w-0">
+                      <p className="font-mono text-[10px] uppercase tracking-wider text-text-muted">
+                        {s.title}
+                      </p>
+                      <p className="text-sm text-text font-medium truncate group-hover:text-accent transition-colors">
                         {s.label}
-                      </a>
+                      </p>
                     </div>
-                  </div>
+                  </a>
                 ))}
               </div>
             </div>
           </div>
 
-          {/* Right Column: Contact Transmission Form */}
-          <div className="md:col-span-7">
-            <div className="border border-rule bg-panel-raised p-6 sm:p-8 rounded-[2px] shadow-sm">
-              <div className="flex items-center justify-between pb-3 mb-4 border-b border-rule">
-                <div>
-                  <h3 className="font-heading font-bold text-xl text-ink">
-                    Send Direct Message
-                  </h3>
-                  <p className="font-sans text-xs text-ink-soft mt-0.5">
-                    Transmits directly to <span className="text-ink font-medium">{TARGET_EMAIL}</span>
-                  </p>
-                </div>
-                <span className="text-[10px] font-mono text-signal bg-signal/10 border border-signal/30 px-2 py-0.5 rounded-[2px]">
-                  SECURE FORM
-                </span>
+          {/* Right Column: Form */}
+          <div className="lg:col-span-7">
+            <div className="rounded-lg border border-border bg-surface p-6 sm:p-8 shadow-card">
+              <div className="pb-4 mb-5 border-b border-border">
+                <h3 className="font-heading font-semibold text-lg text-text">
+                  Send a Message
+                </h3>
+                <p className="text-xs text-text-muted mt-0.5">
+                  Delivered directly to <span className="text-text font-medium">{TARGET_EMAIL}</span>
+                </p>
               </div>
 
               {submitted ? (
-                <div className="p-6 border border-rule bg-panel-sunk rounded-[2px] flex items-center gap-3">
-                  <CheckCircle className="w-5 h-5 text-signal shrink-0" />
+                <div className="p-6 rounded-md border border-accent/30 bg-accent-soft flex items-center gap-3">
+                  <CheckCircle className="w-5 h-5 text-accent shrink-0" />
                   <div>
-                    <p className="font-sans font-semibold text-sm text-ink">Message Transmitted Successfully</p>
-                    <p className="font-sans text-xs text-ink-soft mt-0.5">
-                      Your inquiry has been dispatched to {TARGET_EMAIL}. I will reply promptly.
+                    <p className="font-semibold text-sm text-text">Message sent</p>
+                    <p className="text-xs text-text-muted mt-0.5">
+                      Thank you for reaching out. I will respond promptly.
                     </p>
                   </div>
                 </div>
               ) : error ? (
-                <div className="p-4 border border-rule bg-panel-sunk rounded-[2px] mb-4 flex items-start gap-3">
-                  <AlertCircle className="w-4 h-4 text-signal shrink-0 mt-0.5" />
+                <div className="p-4 rounded-md border border-border bg-bg-alt mb-4 flex items-start gap-3">
+                  <AlertCircle className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-sans text-xs text-ink">{error}</p>
+                    <p className="text-xs text-text">{error}</p>
                     <button
                       onClick={() => setError(null)}
-                      className="font-sans text-[11px] text-ink-soft underline mt-1"
+                      className="text-xs text-accent underline mt-1"
                     >
                       Dismiss
                     </button>
@@ -224,8 +232,11 @@ export function ContactSection() {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label htmlFor="name" className="block text-xs font-mono text-ink-soft mb-1">
-                      NAME / SENDER
+                    <label
+                      htmlFor="name"
+                      className="block font-mono text-[11px] uppercase tracking-wider text-text-muted mb-1.5"
+                    >
+                      Name
                     </label>
                     <input
                       id="name"
@@ -233,14 +244,17 @@ export function ContactSection() {
                       required
                       value={form.name}
                       onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                      placeholder="e.g. Lead Engineer / Hiring Manager"
-                      className="w-full px-3 py-2 rounded-[2px] bg-panel-sunk border border-rule text-sm text-ink placeholder:text-ink-soft focus-visible:outline-none"
+                      placeholder="Your name or company"
+                      className="w-full px-3.5 py-2.5 rounded-md bg-bg border border-border text-sm text-text placeholder:text-text-muted focus-visible:outline-none focus-visible:border-accent"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="email" className="block text-xs font-mono text-ink-soft mb-1">
-                      YOUR EMAIL ADDRESS (FOR REPLY)
+                    <label
+                      htmlFor="email"
+                      className="block font-mono text-[11px] uppercase tracking-wider text-text-muted mb-1.5"
+                    >
+                      Email Address
                     </label>
                     <input
                       id="email"
@@ -248,14 +262,17 @@ export function ContactSection() {
                       required
                       value={form.email}
                       onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-                      placeholder="e.g. yourname@company.com"
-                      className="w-full px-3 py-2 rounded-[2px] bg-panel-sunk border border-rule text-sm text-ink placeholder:text-ink-soft focus-visible:outline-none"
+                      placeholder="you@company.com"
+                      className="w-full px-3.5 py-2.5 rounded-md bg-bg border border-border text-sm text-text placeholder:text-text-muted focus-visible:outline-none focus-visible:border-accent"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="message" className="block text-xs font-mono text-ink-soft mb-1">
-                      MESSAGE CONTENT
+                    <label
+                      htmlFor="message"
+                      className="block font-mono text-[11px] uppercase tracking-wider text-text-muted mb-1.5"
+                    >
+                      Message
                     </label>
                     <textarea
                       id="message"
@@ -263,8 +280,8 @@ export function ContactSection() {
                       rows={5}
                       value={form.message}
                       onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-                      placeholder="Describe the opportunity, technical scope, or discussion topic..."
-                      className="w-full px-3 py-2 rounded-[2px] bg-panel-sunk border border-rule text-sm text-ink placeholder:text-ink-soft focus-visible:outline-none resize-none"
+                      placeholder="Share details about the internship role, team, or project..."
+                      className="w-full px-3.5 py-2.5 rounded-md bg-bg border border-border text-sm text-text placeholder:text-text-muted focus-visible:outline-none focus-visible:border-accent resize-none"
                     />
                   </div>
 
@@ -274,11 +291,11 @@ export function ContactSection() {
                     className="btn-primary w-full py-2.5"
                   >
                     {loading ? (
-                      <span>Transmitting...</span>
+                      <span>Sending...</span>
                     ) : (
                       <>
-                        <Send className="w-3.5 h-3.5" />
-                        <span>Send Message to {TARGET_EMAIL}</span>
+                        <Send className="w-4 h-4" />
+                        <span>Send Message</span>
                       </>
                     )}
                   </button>

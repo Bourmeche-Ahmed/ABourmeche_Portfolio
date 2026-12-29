@@ -4,11 +4,10 @@ import { smoothScrollTo } from "@/lib/utils";
 import { Menu, X, Linkedin, Github } from "lucide-react";
 
 const navLinks = [
-  { href: "home", label: "Home" },
-  { href: "about", label: "About" },
-  { href: "experience", label: "Experience" },
+  { href: "expertise", label: "Expertise" },
   { href: "projects", label: "Projects" },
-  { href: "skills", label: "Skills" },
+  { href: "experience", label: "Experience" },
+  { href: "about", label: "About" },
   { href: "contact", label: "Contact" },
 ];
 
@@ -18,11 +17,12 @@ export function NavBar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = navLinks.map((l) => document.getElementById(l.href));
+      const ids = ["home", ...navLinks.map((l) => l.href)];
       let current = "home";
-      for (const section of sections) {
-        if (section && section.getBoundingClientRect().top <= 140) {
-          current = section.id;
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 120) {
+          current = id;
         }
       }
       setActive(current);
@@ -37,31 +37,29 @@ export function NavBar() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-panel/95 border-b border-rule transition-colors">
-      <nav className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-bg/90 backdrop-blur-md border-b border-border">
+      <nav className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         <button
           onClick={() => handleNav("home")}
-          className="font-heading font-bold text-xl tracking-tight text-ink hover:text-signal transition-colors flex items-center gap-2.5 focus-visible:outline-none group"
+          className="flex items-center gap-2.5 text-text hover:text-accent transition-colors focus-visible:outline-none group"
         >
-          <div className="w-8 h-8 rounded-md bg-surface border border-border flex items-center justify-center p-0.5 group-hover:border-accent transition-colors">
-            <svg viewBox="0 0 256 256" className="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="8" y="8" width="240" height="240" rx="54" fill="var(--surface)" stroke="var(--border)" strokeWidth="8" />
-              <text x="120" y="162" fontFamily="'Inter', system-ui, sans-serif" fontSize="102" fontWeight="900" fill="var(--accent)" textAnchor="middle">AB</text>
-              <circle cx="204" cy="52" r="14" fill="#F5A524" />
-            </svg>
-          </div>
-          <span>AHMED BOURMECHE</span>
+          <span className="w-8 h-8 rounded-md bg-surface border border-border flex items-center justify-center font-mono text-xs font-semibold text-accent group-hover:border-accent transition-colors">
+            AB
+          </span>
+          <span className="font-heading font-semibold text-sm sm:text-base tracking-tight">
+            Ahmed Bourmeche
+          </span>
         </button>
 
-        <div className="hidden md:flex items-center gap-6">
+        <div className="hidden md:flex items-center gap-7">
           {navLinks.map((link) => (
             <button
               key={link.href}
               onClick={() => handleNav(link.href)}
-              className={`font-heading text-lg tracking-wide transition-colors relative py-1 ${
+              className={`text-sm font-medium transition-colors relative py-1 ${
                 active === link.href
-                  ? "text-ink font-bold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-signal"
-                  : "text-ink-soft hover:text-ink"
+                  ? "text-text after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-accent"
+                  : "text-text-muted hover:text-text"
               }`}
             >
               {link.label}
@@ -74,7 +72,7 @@ export function NavBar() {
             href="https://github.com/Bourmeche-Ahmed"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-1.5 text-ink-soft hover:text-ink transition-colors no-custom-link"
+            className="w-9 h-9 rounded-md flex items-center justify-center text-text-muted hover:text-text hover:bg-surface transition-colors"
             aria-label="GitHub profile"
           >
             <Github className="w-4 h-4" />
@@ -83,16 +81,17 @@ export function NavBar() {
             href="https://www.linkedin.com/in/ahmed-bourmeche/"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-1.5 text-ink-soft hover:text-ink transition-colors no-custom-link"
+            className="w-9 h-9 rounded-md flex items-center justify-center text-text-muted hover:text-text hover:bg-surface transition-colors"
             aria-label="LinkedIn profile"
           >
             <Linkedin className="w-4 h-4" />
           </a>
           <ThemeToggle />
           <button
-            className="md:hidden p-1.5 text-ink-soft hover:text-ink transition-colors"
+            className="md:hidden w-9 h-9 rounded-md flex items-center justify-center text-text-muted hover:text-text hover:bg-surface transition-colors"
             onClick={() => setMobileOpen((o) => !o)}
-            aria-label="Toggle menu"
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -100,15 +99,15 @@ export function NavBar() {
       </nav>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-rule bg-panel px-4 py-3 space-y-1">
+        <div className="md:hidden border-t border-border bg-bg px-4 py-3 space-y-1">
           {navLinks.map((link) => (
             <button
               key={link.href}
               onClick={() => handleNav(link.href)}
-              className={`w-full text-left px-3 py-2 font-heading text-lg transition-colors ${
+              className={`w-full text-left px-3 py-2.5 rounded-md text-sm font-medium transition-colors ${
                 active === link.href
-                  ? "text-ink font-bold bg-panel-sunk border-l-2 border-signal"
-                  : "text-ink-soft hover:text-ink hover:bg-panel-sunk"
+                  ? "text-accent bg-accent-soft"
+                  : "text-text-muted hover:text-text hover:bg-surface"
               }`}
             >
               {link.label}

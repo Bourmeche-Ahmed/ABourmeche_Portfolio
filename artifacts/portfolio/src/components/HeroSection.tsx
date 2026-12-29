@@ -1,73 +1,65 @@
 import { smoothScrollTo } from "@/lib/utils";
 import { ASSET_PATHS, triggerResumeDownload } from "@/lib/paths";
-import { Download, ArrowRight, Mail } from "lucide-react";
+import { Download, ArrowRight, Mail, MapPin } from "lucide-react";
+
+const lifecycleSteps = [
+  "Mechanical Design",
+  "Electronics & PCB",
+  "Embedded Firmware",
+  "Communication",
+  "System Integration",
+  "Testing & Debugging",
+];
 
 export function HeroSection() {
   return (
-    <section id="home" className="relative pt-24 sm:pt-28 pb-16 sm:pb-20 border-b border-border overflow-hidden">
-      {/* Background subtle radial glow & dotted circuit pattern */}
+    <section
+      id="home"
+      className="relative pt-24 sm:pt-28 pb-14 sm:pb-18 border-b border-border"
+    >
+      {/* Subtle architectural grid background (very low contrast, no heavy glow) */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-30 dark:opacity-15"
+        className="absolute inset-0 pointer-events-none opacity-[0.035] dark:opacity-[0.06]"
         style={{
-          backgroundImage: `radial-gradient(circle at 70% 30%, var(--accent) 0%, transparent 60%)`,
-          filter: "blur(70px)",
-        }}
-        aria-hidden="true"
-      />
-      <div
-        className="absolute inset-0 pointer-events-none opacity-20"
-        style={{
-          backgroundImage: `radial-gradient(var(--border) 1px, transparent 1px)`,
-          backgroundSize: "24px 24px",
+          backgroundImage:
+            "linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)",
+          backgroundSize: "40px 40px",
         }}
         aria-hidden="true"
       />
 
-      <div className="relative max-w-5xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left Column: Bio & Core Info */}
-          <div className="lg:col-span-7 space-y-6">
-            {/* Availability line with Amber LED Dot */}
-            <div className="inline-flex items-center gap-2.5 px-3 py-1.5 bg-accent-soft border border-border rounded-md text-xs sm:text-sm font-sans text-text">
-              <span
-                className="w-2 h-2 bg-highlight shrink-0 rounded-full animate-pulse"
-                aria-hidden="true"
-              />
-              <span className="font-medium">
-                Seeking Final-Year Engineering Internship (PFE) — Feb 2027
-              </span>
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Clear Positioning & CTAs */}
+          <div className="lg:col-span-8 space-y-5">
+            {/* Availability Pill */}
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-accent-soft border border-accent/25 text-xs font-mono text-text">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />
+              <span>Available for a 6-month PFE internship · February 2027</span>
             </div>
 
-            {/* Name */}
-            <div>
-              <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-text leading-[1.08]">
-                Ahmed Bourmeche
-              </h1>
-              <p className="font-sans text-base sm:text-lg text-accent font-semibold mt-2 tracking-normal">
-                Industrial Automation, Embedded Systems & Industrial IoT Engineer
+            {/* Identity + Headline */}
+            <div className="space-y-2.5">
+              <p className="font-mono text-xs sm:text-sm font-medium uppercase tracking-[0.12em] text-accent">
+                Embedded Systems &amp; Electronics Engineer
               </p>
+              <h1 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-text leading-[1.1] max-w-3xl">
+                Building Intelligent Embedded Systems, From Hardware to Firmware.
+              </h1>
             </div>
 
-            {/* Concise positioning */}
-            <p className="font-sans text-sm sm:text-base text-text-muted leading-relaxed max-w-xl">
-              Engineering bare-metal firmware in C (<span className="text-text font-medium">ESP-IDF, STM32</span>), multi-protocol edge gateways (<span className="text-text font-medium">Modbus RTU, RS-485, BACnet, OCPP, MQTT</span>), closed-loop control systems, and real-time operator dashboards.
+            {/* Supporting Description */}
+            <p className="text-sm sm:text-base text-text-muted leading-relaxed max-w-2xl">
+              Final-year Industrial IT &amp; Automation Engineering student passionate about embedded hardware, firmware development, PCB design and robotics. I build and integrate intelligent systems combining electronics, software and mechanical engineering.
             </p>
 
-            {/* Actions */}
+            {/* Primary CTAs */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
-                onClick={() => smoothScrollTo("contact")}
+                onClick={() => smoothScrollTo("projects")}
                 className="btn-primary"
               >
-                <Mail className="w-4 h-4" />
-                <span>Contact Me</span>
-              </button>
-
-              <button
-                onClick={() => smoothScrollTo("projects")}
-                className="btn-secondary"
-              >
-                <span>View Projects</span>
+                <span>Explore My Projects</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
@@ -75,54 +67,61 @@ export function HeroSection() {
                 href={ASSET_PATHS.cv()}
                 download="Ahmed_Bourmeche_RESUME.pdf"
                 onClick={triggerResumeDownload}
-                className="btn-secondary inline-flex items-center gap-2 cursor-pointer"
+                className="btn-secondary"
               >
                 <Download className="w-4 h-4 text-accent" />
-                <span>Download Resume</span>
+                <span>Download My CV</span>
               </a>
+
+              <button
+                onClick={() => smoothScrollTo("contact")}
+                className="btn-secondary"
+              >
+                <Mail className="w-4 h-4 text-text-muted" />
+                <span>Contact Me</span>
+              </button>
             </div>
 
-            {/* Spec tags */}
-            <div className="pt-2 flex flex-wrap gap-1.5 text-xs font-mono text-text-muted">
-              <span className="tech-chip text-[11px] py-0.5 px-2.5">INSAT Engineering</span>
-              <span className="tech-chip text-[11px] py-0.5 px-2.5">Embedded C / ESP-IDF</span>
-              <span className="tech-chip text-[11px] py-0.5 px-2.5">RS-485 & Modbus</span>
-              <span className="tech-chip text-[11px] py-0.5 px-2.5">MATLAB / Simulink</span>
-              <span className="tech-chip text-[11px] py-0.5 px-2.5">TypeScript & Python</span>
+            {/* End-to-End Engineering Lifecycle Strip */}
+            <div className="pt-5 border-t border-border/80">
+              <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-text-muted mb-2.5">
+                Full Embedded Product Development Lifecycle
+              </p>
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs font-mono text-text">
+                {lifecycleSteps.map((step, i) => (
+                  <span key={step} className="inline-flex items-center gap-2">
+                    <span className="px-2 py-0.5 rounded bg-surface border border-border">
+                      {step}
+                    </span>
+                    {i < lifecycleSteps.length - 1 && (
+                      <span className="text-accent" aria-hidden="true">→</span>
+                    )}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* Right Column: Hero Profile Picture Frame */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="w-full max-w-[290px] border border-border bg-surface p-3.5 rounded-lg shadow-card">
-              {/* Top status bar */}
-              <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-border font-mono text-[10px] text-text-muted">
-                <span className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 bg-highlight rounded-full" />
-                  <span>SYS.ID // A_BOURMECHE</span>
-                </span>
-                <span className="text-accent font-semibold tracking-wide">ONLINE</span>
-              </div>
-
-              {/* Photo Frame */}
-              <div className="border border-border overflow-hidden rounded-md bg-bg-alt relative">
+          {/* Right Column: Clean Engineering Profile Card */}
+          <div className="lg:col-span-4 flex justify-center lg:justify-end">
+            <div className="w-full max-w-[280px] rounded-lg border border-border bg-surface p-3 shadow-card">
+              <div className="overflow-hidden rounded-md border border-border bg-bg-alt aspect-[4/4.2]">
                 <img
                   src={ASSET_PATHS.photo()}
-                  alt="Ahmed Bourmeche"
-                  className="w-full h-auto object-cover contrast-[1.02]"
+                  alt="Ahmed Bourmeche — Embedded Systems and Electronics Engineer"
+                  className="w-full h-full object-cover object-top"
                 />
               </div>
-
-              {/* Caption */}
-              <div className="pt-3.5 text-center">
-                <p className="font-heading font-bold text-lg text-text tracking-tight">
-                  AHMED BOURMECHE
+              <div className="pt-3.5 px-1 space-y-1">
+                <p className="font-heading font-semibold text-base text-text">
+                  Ahmed Bourmeche
                 </p>
-                <p className="font-mono text-xs text-accent font-medium mt-0.5">
-                  INSAT · University of Carthage
+                <p className="text-xs text-text-muted">
+                  INSAT · University of Carthage (2022–2027)
                 </p>
-                <p className="font-sans text-[11px] text-text-muted mt-1">
-                  Industrial Automation & Real-Time IoT
+                <p className="flex items-center gap-1.5 text-xs font-mono text-accent pt-1">
+                  <MapPin className="w-3.5 h-3.5 shrink-0" />
+                  <span>Tunisia · Open to Europe</span>
                 </p>
               </div>
             </div>

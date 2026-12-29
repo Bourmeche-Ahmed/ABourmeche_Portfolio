@@ -326,6 +326,60 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </p>
             </div>
 
+            {/* Structured Engineering Details (Featured Projects) */}
+            {(project.problem || project.contribution || project.implementation) && (
+              <div className="grid grid-cols-1 gap-3.5">
+                {project.problem && (
+                  <div className="p-4 rounded-md bg-panel-sunk border border-rule">
+                    <h4 className="font-mono text-[11px] uppercase tracking-wider text-signal font-semibold mb-1.5">
+                      Problem Being Solved
+                    </h4>
+                    <p className="font-sans text-xs sm:text-sm text-ink leading-relaxed">
+                      {project.problem}
+                    </p>
+                  </div>
+                )}
+                {project.contribution && (
+                  <div className="p-4 rounded-md bg-panel-sunk border border-rule">
+                    <h4 className="font-mono text-[11px] uppercase tracking-wider text-signal font-semibold mb-1.5">
+                      My Individual Contribution
+                    </h4>
+                    <p className="font-sans text-xs sm:text-sm text-ink leading-relaxed">
+                      {project.contribution}
+                    </p>
+                  </div>
+                )}
+                {project.implementation && (
+                  <div className="p-4 rounded-md bg-panel-sunk border border-rule">
+                    <h4 className="font-mono text-[11px] uppercase tracking-wider text-signal font-semibold mb-1.5">
+                      Technical Implementation
+                    </h4>
+                    <p className="font-sans text-xs sm:text-sm text-ink leading-relaxed">
+                      {project.implementation}
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Measured Results */}
+            {project.results && project.results.length > 0 && (
+              <div className="p-4 rounded-md bg-signal-tint border border-signal/25">
+                <h3 className="font-heading font-bold text-sm text-ink mb-2 flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-signal" />
+                  <span>Measured Results</span>
+                </h3>
+                <ul className="space-y-1.5">
+                  {project.results.map((r, i) => (
+                    <li key={i} className="flex items-start text-xs sm:text-sm text-ink leading-relaxed">
+                      <span className="w-1.5 h-1.5 rounded-full bg-signal shrink-0 mt-1.5 mr-2.5" aria-hidden="true" />
+                      <span>{r}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             {/* Gallery Section */}
             {hasGallery && (
               <div>

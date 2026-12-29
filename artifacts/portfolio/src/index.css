@@ -4,34 +4,33 @@
 
 @layer base {
   :root {
-    /* Base Palette (Circuit Teal - Single Source of Truth) */
-    --color-ink: #0B1A21;
-    --color-deep-teal: #0F766E;
-    --color-mint: #2DD4BF;
-    --color-amber: #F5A524;
+    /* Base Engineering Palette (Dark Navy / Charcoal + Restrained Electric Blue) */
+    --color-ink: #0A0F1A;
+    --color-deep-teal: #2563EB;
+    --color-mint: #3B82F6;
+    --color-amber: #F59E0B;
     --color-amber-dark: #B45309;
-    --color-mist: #F3F7F7;
+    --color-mist: #F4F6FA;
 
     /* Light Mode Semantic Tokens */
-    --bg: #F3F7F7;
-    --bg-alt: #E8F0F0;
+    --bg: #F4F6FA;
+    --bg-alt: #EBEEF5;
     --surface: #FFFFFF;
-    --surface-hover: #EBF2F2;
-    --border: color-mix(in srgb, #0B1A21 12%, transparent);
-    --border-subtle: color-mix(in srgb, #0B1A21 7%, transparent);
-    --text: #0B1A21;
-    --text-muted: #4B6470;
-    --accent: #0F766E;
-    --accent-hover: color-mix(in srgb, #0F766E 85%, #0B1A21);
-    --accent-soft: color-mix(in srgb, #0F766E 10%, transparent);
-    --highlight: #F5A524;
+    --surface-hover: #F0F4FA;
+    --border: rgba(15, 23, 42, 0.12);
+    --border-subtle: rgba(15, 23, 42, 0.06);
+    --text: #0F172A;
+    --text-muted: #475569;
+    --accent: #2563EB;
+    --accent-hover: #1D4ED8;
+    --accent-soft: rgba(37, 99, 235, 0.08);
+    --highlight: #D97706;
     --highlight-text: #B45309;
-    --on-accent: #F3F7F7;
+    --on-accent: #FFFFFF;
 
-    /* Card shadow for light mode: soft shadow tinted with ink at 8% */
-    --card-shadow: 0 4px 16px -2px rgba(11, 26, 33, 0.08), 0 1px 3px rgba(11, 26, 33, 0.04);
+    --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 14px -2px rgba(15, 23, 42, 0.04);
 
-    /* Backward compatibility mappings */
+    /* Compatibility aliases for existing utility classes */
     --panel: var(--bg);
     --panel-sunk: var(--bg-alt);
     --panel-raised: var(--surface);
@@ -47,31 +46,31 @@
     --hardware: var(--accent);
     --hardware-text: var(--accent);
     --highlight-color: var(--highlight);
-    --radius: 4px;
+    --radius: 6px;
     --hair: 1px solid var(--border);
   }
 
   [data-theme="dark"],
   .dark {
-    /* Dark Mode Semantic Tokens */
-    --bg: #0B1A21;
-    --bg-alt: #0F222B;
-    --surface: #12262F;
-    --surface-hover: #1A3440;
-    --border: color-mix(in srgb, #2DD4BF 14%, transparent);
-    --border-subtle: color-mix(in srgb, #2DD4BF 8%, transparent);
-    --text: #E6F2F2;
-    --text-muted: #8FA9B3;
-    --accent: #2DD4BF;
-    --accent-hover: color-mix(in srgb, #2DD4BF 85%, #E6F2F2);
-    --accent-soft: color-mix(in srgb, #2DD4BF 12%, transparent);
-    --highlight: #F5A524;
-    --highlight-text: #F5A524;
-    --on-accent: #0B1A21;
+    /* Dark Navy / Charcoal Foundation */
+    --bg: #0A0F1A;
+    --bg-alt: #0E1525;
+    --surface: #111827;
+    --surface-hover: #172033;
+    --border: rgba(148, 163, 184, 0.14);
+    --border-subtle: rgba(148, 163, 184, 0.08);
+    --text: #E8EEF7;
+    --text-muted: #94A3B8;
+    --accent: #3B82F6;
+    --accent-hover: #60A5FA;
+    --accent-soft: rgba(59, 130, 246, 0.12);
+    --highlight: #F59E0B;
+    --highlight-text: #FBBF24;
+    --on-accent: #FFFFFF;
 
-    --card-shadow: none;
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 
-    /* Backward compatibility mappings */
+    /* Compatibility aliases */
     --panel: var(--bg);
     --panel-sunk: var(--bg-alt);
     --panel-raised: var(--surface);
@@ -90,26 +89,19 @@
     --hair: 1px solid var(--border);
   }
 
-  /* Smooth 200ms transition on background-color, color, border-color only */
   @media (prefers-reduced-motion: no-preference) {
-    body, header, nav, section, footer, main, div, a, button, input, textarea, span {
+    body, header, nav, section, footer, main, a, button, input, textarea {
       transition-property: background-color, color, border-color;
-      transition-duration: 200ms;
-      transition-timing-function: ease-in-out;
+      transition-duration: 180ms;
+      transition-timing-function: ease-out;
     }
   }
 
-  /* Selection Color (accent bg, on-accent text) */
   ::selection {
     background-color: var(--accent);
     color: var(--on-accent);
   }
-  ::-moz-selection {
-    background-color: var(--accent);
-    color: var(--on-accent);
-  }
 
-  /* Scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -118,7 +110,7 @@
     background: var(--bg);
   }
   ::-webkit-scrollbar-thumb {
-    background: var(--border);
+    background: rgba(148, 163, 184, 0.25);
     border-radius: 4px;
     border: 2px solid var(--bg);
   }
@@ -126,7 +118,7 @@
     background: var(--accent);
   }
   * {
-    scrollbar-color: var(--border) var(--bg);
+    scrollbar-color: rgba(148, 163, 184, 0.25) var(--bg);
     scrollbar-width: thin;
   }
 
@@ -135,34 +127,31 @@
     background-color: var(--bg);
     color: var(--text);
     font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    color-scheme: light dark;
+    color-scheme: dark light;
   }
 
   body {
     background-color: var(--bg);
     color: var(--text);
     font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+    font-size: 16px;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-  }
-
-  p {
-    max-width: 65ch;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     font-weight: 700;
     line-height: 1.2;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
     color: var(--text);
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent) !important;
-    outline-offset: 2px !important;
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -176,26 +165,23 @@
 }
 
 @layer components {
-  /* Instrument panel link styling */
   .panel-link {
     color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 3px;
     text-decoration-thickness: 1px;
-    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    transition: color 0.15s ease;
   }
   .panel-link:hover {
     color: var(--accent-hover);
-    text-decoration-color: var(--accent-hover);
   }
 
-  /* Primary CTA */
   .btn-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.625rem 1.25rem;
+    padding: 0.65rem 1.25rem;
     background-color: var(--accent);
     color: var(--on-accent);
     font-family: "Inter", system-ui, sans-serif;
@@ -204,7 +190,6 @@
     border-radius: var(--radius);
     border: 1px solid transparent;
     cursor: pointer;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
     transition: background-color 0.15s ease, transform 0.15s ease;
   }
   .btn-primary:hover {
@@ -215,13 +200,12 @@
     transform: translateY(0);
   }
 
-  /* Secondary Button */
   .btn-secondary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.625rem 1.25rem;
+    padding: 0.65rem 1.25rem;
     background-color: var(--surface);
     color: var(--text);
     font-family: "Inter", system-ui, sans-serif;
@@ -229,9 +213,8 @@
     font-weight: 500;
     border-radius: var(--radius);
     border: 1px solid var(--border);
-    box-shadow: var(--card-shadow);
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
   .btn-secondary:hover {
     background-color: var(--surface-hover);
@@ -239,18 +222,17 @@
     color: var(--text);
   }
 
-  /* Rectangular Tag Chip */
   .tech-chip {
     display: inline-flex;
     align-items: center;
-    padding: 0.25rem 0.625rem;
+    padding: 0.25rem 0.6rem;
     font-family: "JetBrains Mono", ui-monospace, monospace;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 500;
     color: var(--text-muted);
-    background-color: var(--accent-soft);
+    background-color: var(--bg-alt);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border-radius: 4px;
     transition: border-color 0.15s ease, color 0.15s ease;
   }
   .tech-chip:hover {
